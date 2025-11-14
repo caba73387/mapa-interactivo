@@ -1,0 +1,24 @@
+{
+  "short_name": "Mi Comunidad",
+  "name": "Conociendo mi Comunidad - CEFIR VERA",
+  "icons": [
+    {
+      "src": "assets/images/logo.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    },
+    {
+      "src": "assets/images/favicon.ico",
+      "type": "image/x-icon",
+      "sizes": "32x32"
+    }
+  ],
+  "start_url": "/conociendo-mi-comunidad/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3498db",
+  "description": "Mapa interactivo de recursos comunitarios de la Unidad Educativa Doroteo Hernández, CEFIR VERA - El Cortijo, Yotala.",
+  "orientation": "portrait-primary",
+  "lang": "es-BO",
+  "scope": "/conociendo-mi-comunidad/"
+}

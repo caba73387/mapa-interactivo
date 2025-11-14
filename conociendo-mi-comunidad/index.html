@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conociendo mi Comunidad - CEFIR VERA</title>
+  <link rel="icon" href="assets/images/favicon.ico" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Loader -->
+  <div id="loader" class="loader">
+    <div class="loader-content">
+      <img src="assets/images/logo.png" alt="Logo" />
+      <h2>Conociendo mi Comunidad</h2>
+      <p>Cargando el CEFIR VERA… 🌍</p>
+    </div>
+  </div>
+
+  <!-- Contenedor principal -->
+  <div class="app-container" id="appContainer" style="display: none;">
+    <!-- Barra lateral deslizable (como Google Maps) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <img src="assets/images/logo.png" alt="Logo" />
+        <h1>Conociendo mi Comunidad</h1>
+        <p>CEFIR VERA – El Cortijo</p>
+        <div class="developer-credit">Realizado por Jhamil Zarate</div>
+      </div>
+
+      <!-- Búsqueda con lupa -->
+      <div class="search-box">
+        <div class="search-input-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="searchInput" placeholder="Buscar un lugar..." />
+        </div>
+        <div id="suggestions" class="suggestions"></div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="category-filters">
+        <button class="filter-btn active" data-category="all">✨ Todos</button>
+        <button class="filter-btn" data-category="aulas">🏫 Aulas</button>
+        <button class="filter-btn" data-category="talleres">🔧 Talleres</button>
+        <button class="filter-btn" data-category="deportes">⚽ Deportes</button>
+        <button class="filter-btn" data-category="infraestructura">🏛️ Infra.</button>
+        <button class="filter-btn" data-category="servicios">🛍️ Servicios</button>
+      </div>
+
+      <!-- Lista de lugares -->
+      <div class="places-list" id="placesList"></div>
+
+      <!-- Logros -->
+      <div class="achievements-section">
+        <h3 class="section-title">🏆 Tus Logros</h3>
+        <div class="badges-container" id="achievementsList">
+          <div class="badge" data-unlocked="false">
+            <div class="badge-icon">📍</div>
+            <div class="badge-label">1er lugar</div>
+          </div>
+          <div class="badge" data-unlocked="false">
+            <div class="badge-icon">🌟</div>
+            <div class="badge-label">5 explorados</div>
+          </div>
+          <div class="badge" data-unlocked="false">
+            <div class="badge-icon">🏅</div>
+            <div class="badge-label">Guardián</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cefirito -->
+      <div class="cefirito-section">
+        <h3 class="section-title">🤖 Cefirito</h3>
+        <div class="ia-chat">
+          <div class="ia-message">¡Hola! ¿A dónde quieres ir?</div>
+          <input type="text" id="iaInput" placeholder="Ej: ¿Cómo llego al laboratorio?" />
+        </div>
+      </div>
+
+      <!-- Redes sociales -->
+      <div class="social-footer">
+        <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 32 32"><path fill="#1877F2" d="M24 0H8C3.58 0 0 3.58 0 8v16c0 4.42 3.58 8 8 8h16c4.42 0 8-3.58 8-8V8c0-4.42-3.58-8-8-8z"/><path fill="#FFF" d="M20 24h-4v-8h4v8zm-8-12h4v-4h-4v4zm8-8H8v20h16V4z"/></svg>
+        </a>
+        <a href="https://youtube.com" target="_blank" aria-label="YouTube">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 32 32"><path fill="#FF0000" d="M24 0H8C3.58 0 0 3.58 0 8v16c0 4.42 3.58 8 8 8h16c4.42 0 8-3.58 8-8V8c0-4.42-3.58-8-8-8z"/><path fill="#FFF" d="M12 20.5v-9l8 4.5-8 4.5z"/></svg>
+        </a>
+        <a href="https://tiktok.com" target="_blank" aria-label="TikTok">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 32 32"><path fill="#000" d="M20 0H12a4 4 0 0 0-4 4v24a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4V4a4 4 0 0 0-4-4z"/><path fill="#FFF" d="M20 2v2c0 3-2 5-5 5v9a3 3 0 1 0 3-3v-6a4 4 0 1 1 4 4v9a6 6 0 0 0-6-6v-9a3 3 0 1 0-3 3v6a4 4 0 1 1-4-4V4a5 5 0 0 1 5-5h5v2z"/></svg>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mapa -->
+    <main class="map-container">
+      <div id="map"></div>
+      <button id="locateBtn" class="locate-btn">📍</button>
+      <button id="satelliteBtn" class="satellite-btn">🛰️</button>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+
+  <script>
+    // Mostrar app después de 2 segundos
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        const app = document.getElementById('appContainer');
+        if (loader && app) {
+          loader.style.opacity = '0';
+          setTimeout(() => {
+            loader.style.display = 'none';
+            app.style.display = 'flex';
+          }, 500);
+        }
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
